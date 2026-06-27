@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mercado Martin — Vitrine</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+  <div class="header-icon">🏪</div>
+  <div class="header-text">
+    <h1>Mercado Martin</h1>
+    <p>Qualidade e variedade para você</p>
+  </div>
+  <a href="index.html" class="btn-gerenciar">⚙️ Gerenciar Produtos</a>
+</header>
+
+<div class="tabs-wrap">
+  <div class="tabs">
+    <button class="tab-btn active" onclick="mudarAba('carne', this)">🥩 Carne</button>
+    <button class="tab-btn"        onclick="mudarAba('verdura', this)">🥦 Verdura</button>
+    <button class="tab-btn"        onclick="mudarAba('outros', this)">🛒 Outros</button>
+  </div>
+</div>
+
+<div class="content">
+
+  <div id="carne" class="tab-panel active">
+    <div class="section">
+      <div class="section-title">Carne Vermelha</div>
+      <div class="cards" id="cards-carne-vermelha">
+        <div class="empty-msg">Nenhum produto cadastrado nesta categoria.</div>
+      </div>
+    </div>
+    <div class="section">
+      <div class="section-title">Carne Branca</div>
+      <div class="cards" id="cards-carne-branca">
+        <div class="empty-msg">Nenhum produto cadastrado nesta categoria.</div>
+      </div>
+    </div>
+  </div>
+
+  <div id="verdura" class="tab-panel">
+    <div class="section">
+      <div class="section-title">Legumes</div>
+      <div class="cards" id="cards-legume">
+        <div class="empty-msg">Nenhum produto cadastrado nesta categoria.</div>
+      </div>
+    </div>
+    <div class="section">
+      <div class="section-title">Frutas</div>
+      <div class="cards" id="cards-fruta">
+        <div class="empty-msg">Nenhum produto cadastrado nesta categoria.</div>
+      </div>
+    </div>
+  </div>
+
+  <div id="outros" class="tab-panel">
+    <div class="section">
+      <div class="section-title">Industrializados</div>
+      <div class="cards" id="cards-industrializado">
+        <div class="empty-msg">Nenhum produto cadastrado nesta categoria.</div>
+      </div>
+    </div>
+    <div class="section">
+      <div class="section-title">Limpeza</div>
+      <div class="cards" id="cards-limpeza">
+        <div class="empty-msg">Nenhum produto cadastrado nesta categoria.</div>
+      </div>
+    </div>
+    <div class="section">
+      <div class="section-title">Laticínios</div>
+      <div class="cards" id="cards-laticinios">
+        <div class="empty-msg">Nenhum produto cadastrado nesta categoria.</div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<footer>
+  <p>Desenvolvido por: Benhur Martins</p>
+</footer>
+
+<script>
+function emojiProduto(nome, categoria) {
+  const n = nome.toLowerCase();
+  if (n.includes("picanha") || n.includes("alcatra") || n.includes("filé") || n.includes("contrafilé") || n.includes("costela") || n.includes("boi") || n.includes("bovina")) return "🥩";
+  if (n.includes("frango") || n.includes("peito") || n.includes("coxa") || n.includes("peru") || n.includes("pato")) return "🍗";
+  if (n.includes("peixe") || n.includes("tilápia") || n.includes("salmão") || n.includes("atum")) return "🐟";
+  if (n.includes("porco") || n.includes("suíno") || n.includes("linguiça") || n.includes("bacon")) return "🥓";
+  if (n.includes("alface") || n.includes("rúcula") || n.includes("espinafre") || n.includes("couve")) return "🥬";
+  if (n.includes("tomate")) return "🍅";
+  if (n.includes("cenoura")) return "🥕";
+  if (n.includes("batata")) return "🥔";
+  if (n.includes("cebola") || n.includes("alho")) return "🧅";
+  if (n.includes("milho")) return "🌽";
+  if (n.includes("bróc") || n.includes("couve-flor")) return "🥦";
+  if (n.includes("pimenta")) return "🌶️";
+  if (n.includes("abobor") || n.includes("pepino")) return "🥒";
+  if (n.includes("maçã") || n.includes("maca")) return "🍎";
+  if (n.includes("banana")) return "🍌";
+  if (n.includes("laranja") || n.includes("tangerina") || n.includes("mexerica")) return "🍊";
+  if (n.includes("uva")) return "🍇";
+  if (n.includes("morango")) return "🍓";
+  if (n.includes("melancia")) return "🍉";
+  if (n.includes("manga")) return "🥭";
+  if (n.includes("abacaxi")) return "🍍";
+  if (n.includes("pera")) return "🍐";
+  if (n.includes("leite")) return "🥛";
+  if (n.includes("queijo")) return "🧀";
+  if (n.includes("manteiga") || n.includes("margarina")) return "🧈";
+  if (n.includes("iogurte") || n.includes("creme")) return "🍦";
+  if (n.includes("detergente") || n.includes("sabão") || n.includes("desinfetante")) return "🧴";
+  if (n.includes("esponja")) return "🧽";
+  if (n.includes("sanitária") || n.includes("cloro") || n.includes("alvejante")) return "🪣";
+  if (n.includes("vassoura") || n.includes("rodo") || n.includes("pano")) return "🧹";
+  if (n.includes("arroz")) return "🍚";
+  if (n.includes("feijão")) return "🫘";
+  if (n.includes("macarrão") || n.includes("massa") || n.includes("espaguete")) return "🍝";
+  if (n.includes("óleo") || n.includes("azeite")) return "🛢️";
+  if (n.includes("açúcar") || n.includes("sal")) return "🧂";
+  if (n.includes("farinha") || n.includes("aveia")) return "🌾";
+  if (n.includes("café")) return "☕";
+  if (n.includes("extrato") || n.includes("molho") || n.includes("ketchup")) return "🫙";
+  if (n.includes("biscoito") || n.includes("bolacha")) return "🍪";
+  const cat = (categoria || "").toLowerCase();
+  if (cat.includes("vermelh")) return "🥩";
+  if (cat.includes("branca")) return "🍗";
+  if (cat.includes("legume")) return "🥦";
+  if (cat.includes("fruta")) return "🍎";
+  if (cat.includes("limpeza")) return "🧴";
+  if (cat.includes("latic") || cat.includes("latici")) return "🥛";
+  if (cat.includes("industri")) return "🛒";
+  return "📦";
+}
+
+function gerarCard(produto, campoCategoria) {
+  const disponivel = parseInt(produto.quantidade) > 0;
+  const emoji = emojiProduto(produto.nome, produto[campoCategoria]);
+  const preco = parseFloat(produto.preco).toFixed(2).replace(".", ",");
+  return `
+    <div class="card ${disponivel ? "" : "indisponivel"}">
+      ${!disponivel ? '<span class="badge-indisponivel">Indisponível</span>' : ""}
+      <div class="card-img-placeholder">${emoji}</div>
+      <div class="card-body">
+        <div class="card-name">${produto.nome}</div>
+        <div class="card-footer">
+          <span class="card-price">R$ ${preco}<span class="card-unit">/un</span></span>
+          ${disponivel ? `<span class="tag tag-estoque">Estoque: ${produto.quantidade}</span>` : ""}
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+function preencherContainer(containerId, produtos, campoCategoria) {
+  const el = document.getElementById(containerId);
+  if (!el) return;
+  if (produtos.length === 0) {
+    el.innerHTML = '<div class="empty-msg">Nenhum produto cadastrado nesta categoria.</div>';
+    return;
+  }
+  el.innerHTML = produtos.map(p => gerarCard(p, campoCategoria)).join("");
+}
+
+function carregarVitrine() {
+  const carnes = JSON.parse(localStorage.getItem("carnes")) || [];
+  const carnesVermelhas = carnes.filter(c => c.tipo.toLowerCase().includes("vermelh"));
+  const carnesBrancas   = carnes.filter(c => !c.tipo.toLowerCase().includes("vermelh"));
+  preencherContainer("cards-carne-vermelha", carnesVermelhas, "tipo");
+  preencherContainer("cards-carne-branca",   carnesBrancas,   "tipo");
+
+  const verduras = JSON.parse(localStorage.getItem("verduras")) || [];
+  const legumes  = verduras.filter(v => v.variedade.toLowerCase().includes("legume"));
+  const frutas   = verduras.filter(v => v.variedade.toLowerCase().includes("fruta"));
+  const outrasVerduras = verduras.filter(v =>
+    !v.variedade.toLowerCase().includes("legume") &&
+    !v.variedade.toLowerCase().includes("fruta")
+  );
+  preencherContainer("cards-legume", [...legumes, ...outrasVerduras], "variedade");
+  preencherContainer("cards-fruta",  frutas, "variedade");
+
+  const outros = JSON.parse(localStorage.getItem("outros")) || [];
+  const industrializados = outros.filter(o => o.categoria.toLowerCase().includes("industri"));
+  const limpeza          = outros.filter(o => o.categoria.toLowerCase().includes("limpeza"));
+  const laticinios       = outros.filter(o =>
+    o.categoria.toLowerCase().includes("latic") || o.categoria.toLowerCase().includes("latici")
+  );
+  const outrosResto = outros.filter(o =>
+    !o.categoria.toLowerCase().includes("industri") &&
+    !o.categoria.toLowerCase().includes("limpeza") &&
+    !o.categoria.toLowerCase().includes("latic") &&
+    !o.categoria.toLowerCase().includes("latici")
+  );
+  preencherContainer("cards-industrializado", [...industrializados, ...outrosResto], "categoria");
+  preencherContainer("cards-limpeza",          limpeza,    "categoria");
+  preencherContainer("cards-laticinios",       laticinios, "categoria");
+}
+
+function mudarAba(id, btn) {
+  document.querySelectorAll(".tab-panel").forEach(p => p.classList.remove("active"));
+  document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+  document.getElementById(id).classList.add("active");
+  btn.classList.add("active");
+}
+
+carregarVitrine();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Verduras - Mercado Martin</title>
+    <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+
+    <header>
+        <div class="container">
+            <h1>Mercado Martin</h1>
+            <nav>
+                <ul>
+                    <li><a href="../index.html">Início</a></li>
+                    <li><a href="Verdura.html" class="active">Verdura</a></li>
+                    <li><a href="Carne.html">Carne</a></li>
+                    <li><a href="Outros.html">Outros</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+
+        <div class="page-header">
+            <h2>Lista de Verduras</h2>
+            <a href="Vercar.html" class="btn btn-success">+ Nova Verdura</a>
+        </div>
+
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Nome</th>
+                        <th>Preço</th>
+                        <th>Quantidade</th>
+                        <th>Variedade</th>
+                        <th>Excluir</th>
+                        <th>Editar</th>
+                    </tr>
+                </thead>
+                <tbody id="tabela"></tbody>
+            </table>
+        </div>
+
+    </main>
+
+    <!-- Modal de Edição -->
+    <div id="modal-editar" class="modal-overlay">
+        <div class="modal-box">
+            <button class="modal-fechar" onclick="fecharModal()">&#x2715;</button>
+            <h3>Editar Verdura</h3>
+            <form onsubmit="salvarEdicao(event)">
+                <input type="hidden" id="edit-id">
+                <div class="form-group">
+                    <label for="edit-nome">Nome</label>
+                    <input type="text" id="edit-nome" required>
+                </div>
+                <div class="form-group">
+                    <label for="edit-preco">Preço</label>
+                    <input type="number" id="edit-preco" step="0.01" min="0" required>
+                </div>
+                <div class="form-group">
+                    <label for="edit-quantidade">Quantidade</label>
+                    <input type="number" id="edit-quantidade" required>
+                </div>
+                <div class="form-group">
+                    <label for="edit-variedade">Variedade</label>
+                    <input type="text" id="edit-variedade" required>
+                </div>
+                <div class="form-buttons">
+                    <button type="submit" class="btn btn-success">Salvar</button>
+                    <button type="button" class="btn btn-secondary" onclick="fecharModal()">Cancelar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="../js/verdura.js"></script>
+    <script>listar()</script>
+
+    <footer>
+        <div class="container">
+            <p>Desenvolvido por: Benhur Martins</p>
+        </div>
+    </footer>
+
+</body>
+</html>

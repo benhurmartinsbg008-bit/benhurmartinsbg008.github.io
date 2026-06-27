@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cadastrar Produto - Mercado Martin</title>
+
+    <link rel="stylesheet" href="../styles.css">
+</head>
+
+<body>
+
+    <header>
+
+        <div class="container">
+
+            <h1>Mercado Martin</h1>
+
+            <nav>
+
+                <ul>
+
+                    <li><a href="../index.html">Início</a></li>
+                    <li><a href="Verdura.html">Verdura</a></li>
+                    <li><a href="Carne.html">Carne</a></li>
+                    <li><a href="Outros.html">Outros</a></li>
+
+                </ul>
+
+            </nav>
+
+        </div>
+
+    </header>
+
+    <main class="container">
+
+        <a href="Outros.html" class="back-link">
+
+            ← Voltar para lista
+
+        </a>
+
+        <div class="form-container">
+
+            <h2>Cadastrar Novo Produto</h2>
+
+            <form onsubmit="cadastrar(event)">
+
+                <div class="form-group">
+
+                    <label for="nome">
+                        Nome
+                    </label>
+
+                    <input type="text" id="nome" required>
+
+                </div>
+
+                <div class="form-group">
+
+                    <label for="preco">
+                        Preço
+                    </label>
+
+                    <input type="number" id="preco" step="0.01" min="0" required>
+
+                </div>
+
+                <div class="form-group">
+
+                    <label for="quantidade">
+                        Quantidade
+                    </label>
+
+                    <input type="number" id="quantidade" required>
+
+                </div>
+
+                <div class="form-buttons">
+                    <label for="categoria">
+                        Categoria || Industrializado, Laticineos, Limpeza
+                    </label>
+
+
+                    <input type="text" id="categoria" required>
+                </div>
+
+                <div class="form-buttons">
+
+                    <button type="submit" class="btn btn-success">
+
+                        Cadastrar
+
+                    </button>
+
+                    <a href="Outros.html" class="btn btn-secondary">
+
+                        Cancelar
+
+                    </a>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </main>
+
+    <script src="../js/outro.js"></script>
+
+    <footer>
+
+        <div class="container">
+
+            <p>
+                Desenvolvido por: Benhur Martins
+            </p>
+
+        </div>
+
+    </footer>
+
+</body>
+
+</html>
